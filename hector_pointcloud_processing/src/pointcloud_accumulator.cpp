@@ -180,6 +180,7 @@ void PointcloudAccumulatorBase::processQueue()
       processPointcloud( msg );
     } catch ( const std::exception &e ) {
       RCLCPP_ERROR_THROTTLE( logger_, *clock_, 5000, "Dropped a pointcloud: %s", e.what() );
+      ++dropped_pointclouds_;
     }
   }
 }
